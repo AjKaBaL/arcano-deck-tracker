@@ -51,6 +51,10 @@ dotnet test tests/Arcano.Tests
 dotnet publish src/Arcano.App -c Release -r win-x64 --self-contained true -o publish
 ```
 
+## Licença
+
+[MIT](LICENSE) © AjKaBaL. A licença vale só para este código; os dados e as artes das cartas vêm do HearthstoneJSON durante o uso.
+
 ## Créditos
 
 Projeto pessoal de AjKaBaL, compartilhado para ajudar quem teve uma ideia parecida. Dados e artes das cartas: HearthstoneJSON. Hearthstone é marca registrada da Blizzard Entertainment.

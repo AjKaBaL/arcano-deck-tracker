@@ -66,6 +66,10 @@ dotnet publish src/Arcano.App -c Release -r win-x64 --self-contained true -o pub
 - **Secret triggers** are read the same way in `Game/SecretTracker.cs`. A Secret with a condition the log can't check is never ruled out.
 - Keep reading **only the game's own logs**: that is what keeps a tracker within the game's rules.
 
+## License
+
+[MIT](LICENSE) © AjKaBaL. The license covers this code only; card data and art come from HearthstoneJSON at runtime.
+
 ## Credits
 
 A personal project by AjKaBaL, shared to help anyone who had a similar idea. Card data and art come from HearthstoneJSON. Hearthstone is a trademark of Blizzard Entertainment.
