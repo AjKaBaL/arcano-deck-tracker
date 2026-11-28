@@ -1,0 +1,8 @@
+bin/
+obj/
+out/
+publish/
+*.user
+.vs/
+# Local samples of the owner's own game logs and downloaded card data (not shared)
+tests/Arcano.Tests/Fixtures/

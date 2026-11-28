@@ -1,0 +1,386 @@
+<Window x:Class="Arcano.App.Overlay.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Arcano Overlay" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize"
+        Width="1920" Height="1080" FontFamily="Segoe UI Variable Text, Segoe UI">
+    <Window.Resources>
+        <!-- Glassy dark panel with a soft violet→cyan rim and a shadow -->
+        <Style x:Key="Panel" TargetType="Border">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#F21C2030" Offset="0" />
+                        <GradientStop Color="#F2121520" Offset="0.35" />
+                        <GradientStop Color="#F20E1018" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderBrush">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#889B7BFF" Offset="0" />
+                        <GradientStop Color="#222A3044" Offset="0.5" />
+                        <GradientStop Color="#554FC9EE" Offset="1" />
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderThickness" Value="1.2" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="22" ShadowDepth="4" Opacity="0.6" Color="Black" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PanelTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <!-- Small counter pill: number + label -->
+        <Style x:Key="Pill" TargetType="Border">
+            <Setter Property="Background" Value="#14FFFFFF" />
+            <Setter Property="BorderBrush" Value="#1FFFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="9,2" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+        </Style>
+        <Style x:Key="PillNumber" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+        </Style>
+        <Style x:Key="PillLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+            <Setter Property="Margin" Value="4,0,0,0" />
+        </Style>
+        <!-- Section label with a hairline after it -->
+        <Style x:Key="SectionText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="Host">
+    <!-- Dims the game behind the panels while they are being moved. -->
+    <Border x:Name="EditDim" Background="#66000000" Visibility="Collapsed" IsHitTestVisible="False" />
+    <!-- Everything is laid out for a 1920x1080 game and scaled to the real size. -->
+    <Grid x:Name="Root" Width="1920" Height="1080" HorizontalAlignment="Left" VerticalAlignment="Top"
+          Visibility="{Binding Visible, Converter={StaticResource BoolVis}}">
+        <Grid.LayoutTransform>
+            <ScaleTransform x:Name="Scale" ScaleX="1" ScaleY="1" />
+        </Grid.LayoutTransform>
+
+        <!-- ============ Left column: opponent + assistant ============ -->
+        <Grid HorizontalAlignment="Left" Margin="14,76,0,80">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Opponent -->
+            <Border x:Name="OppPanel" Grid.Row="0" Style="{StaticResource Panel}" Width="276" HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Visibility="{Binding ShowOpponent, Converter={StaticResource BoolVis}}">
+                <Border.LayoutTransform>
+                    <ScaleTransform x:Name="OppPanelScale" ScaleX="1" ScaleY="1" />
+                </Border.LayoutTransform>
+                <Border.RenderTransform>
+                    <TranslateTransform x:Name="OppPanelMove" />
+                </Border.RenderTransform>
+                <DockPanel>
+                    <!-- Header -->
+                    <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Border Width="4" CornerRadius="2" Background="{Binding OppClass, Converter={StaticResource ClassColor}}" Margin="0,2,10,2" />
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="{Binding OppTitle}" Style="{StaticResource PanelTitle}" />
+                            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                <Border Style="{StaticResource Pill}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding OppHandCount}" Style="{StaticResource PillNumber}" />
+                                        <TextBlock Text="na mão" Style="{StaticResource PillLabel}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource Pill}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding OppDeckCount}" Style="{StaticResource PillNumber}" />
+                                        <TextBlock Text="no deck" Style="{StaticResource PillLabel}" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                    <Border DockPanel.Dock="Top" Background="{StaticResource WarnSoft}" BorderBrush="#55FBBF24" BorderThickness="1" CornerRadius="10" Padding="10,7" Margin="0,0,0,10"
+                            Visibility="{Binding Secrets, Converter={StaticResource NullVis}}">
+                        <TextBlock Text="{Binding Secrets}" FontSize="11.5" Foreground="{StaticResource Warn}" TextWrapping="Wrap" />
+                    </Border>
+                    <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                        <StackPanel>
+                            <DockPanel Margin="2,0,0,6">
+                                <TextBlock Text="JOGADAS" Style="{StaticResource SectionText}" />
+                                <Border Height="1" Background="#22FFFFFF" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <ItemsControl ItemsSource="{Binding OppPlayed}" ItemTemplate="{StaticResource CardRowTemplate}" />
+                            <StackPanel Visibility="{Binding PredTitle, Converter={StaticResource NullVis}}">
+                                <DockPanel Margin="2,12,0,2">
+                                    <TextBlock Text="PODE VIR" Style="{StaticResource SectionText}" Foreground="{StaticResource Warn}" />
+                                    <Border Height="1" Background="#33FBBF24" VerticalAlignment="Center" />
+                                </DockPanel>
+                                <TextBlock Text="{Binding PredTitle}" FontSize="11" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="2,0,0,6" />
+                                <ItemsControl ItemsSource="{Binding PredCards}" ItemTemplate="{StaticResource CardRowTemplate}" Opacity="0.85" />
+                            </StackPanel>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- Assistant -->
+            <Border x:Name="AsstPanel" Grid.Row="1" Style="{StaticResource Panel}" Width="420" HorizontalAlignment="Left" Margin="0,12,0,0" Padding="14"
+                    Visibility="{Binding ShowAssistant, Converter={StaticResource BoolVis}}">
+                <Border.LayoutTransform>
+                    <ScaleTransform x:Name="AsstPanelScale" ScaleX="1" ScaleY="1" />
+                </Border.LayoutTransform>
+                <Border.RenderTransform>
+                    <TranslateTransform x:Name="AsstPanelMove" />
+                </Border.RenderTransform>
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                        <Border DockPanel.Dock="Right" Style="{StaticResource Pill}" Margin="0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding TurnText}" FontSize="12" Foreground="{StaticResource Text}" />
+                        </Border>
+                        <Border Width="26" Height="26" CornerRadius="8" Margin="0,0,10,0">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#9B7BFF" Offset="0" />
+                                    <GradientStop Color="#4FC9EE" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <TextBlock Text="✦" FontSize="14" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="Assistente" Style="{StaticResource PanelTitle}" FontSize="18" VerticalAlignment="Center" />
+                    </DockPanel>
+
+                    <!-- Total damage: the headline number -->
+                    <Border CornerRadius="14" Padding="16,12" Margin="0,0,0,10" BorderThickness="1.5"
+                            Visibility="{Binding ShowDamage, Converter={StaticResource BoolVis}}">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#2A2B2150" Offset="0" />
+                                            <GradientStop Color="#1A1D2130" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter Property="BorderBrush" Value="#559B7BFF" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Lethal}" Value="True">
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#55F5B83D" Offset="0" />
+                                                    <GradientStop Color="#22F5B83D" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="BorderBrush" Value="{StaticResource Gold}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <DockPanel>
+                                <Border DockPanel.Dock="Right" Background="{StaticResource Gold}" CornerRadius="8" Padding="12,4" VerticalAlignment="Center"
+                                        Visibility="{Binding Lethal, Converter={StaticResource BoolVis}}">
+                                    <TextBlock Text="☠ LETAL" FontWeight="Black" FontSize="16" Foreground="#1A1300" />
+                                </Border>
+                                <Border DockPanel.Dock="Right" Background="{StaticResource WarnSoft}" CornerRadius="8" Padding="10,4" VerticalAlignment="Center"
+                                        Visibility="{Binding MaybeLethal, Converter={StaticResource BoolVis}}">
+                                    <TextBlock Text="LETAL COM SORTE" FontWeight="Bold" FontSize="13" Foreground="{StaticResource Warn}" />
+                                </Border>
+                                <TextBlock Text="{Binding DamageCaption}" FontSize="12" FontWeight="Bold" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <Grid Margin="0,2,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding DamageText}" FontSize="64" FontWeight="Black" VerticalAlignment="Bottom">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource Text}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Lethal}" Value="True">
+                                                        <Setter Property="Foreground" Value="{StaticResource Gold}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                        <TextBlock.Effect>
+                                            <DropShadowEffect BlurRadius="16" ShadowDepth="0" Opacity="0.45" Color="#9B7BFF" />
+                                        </TextBlock.Effect>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding HealthText, StringFormat={}/ {0}}" FontSize="28" FontWeight="SemiBold" Foreground="{StaticResource Muted}"
+                                               VerticalAlignment="Bottom" Margin="8,0,0,12" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,12">
+                                    <TextBlock Text="{Binding MissingText}" FontSize="17" FontWeight="Bold" HorizontalAlignment="Right" Foreground="{StaticResource Text}" />
+                                    <TextBlock Text="vida do oponente" FontSize="12" HorizontalAlignment="Right" Foreground="{StaticResource Muted}" />
+                                </StackPanel>
+                            </Grid>
+                            <Grid Height="10" Margin="0,2,0,0">
+                                <Border Background="#26FFFFFF" CornerRadius="5" />
+                                <Border x:Name="DamageBar" CornerRadius="5" HorizontalAlignment="Left" Width="0">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#FFD27A" Offset="0" />
+                                            <GradientStop Color="#F5B83D" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                            </Grid>
+                            <UniformGrid Columns="2" Margin="0,10,0,0">
+                                <Border Background="#30000000" CornerRadius="10" Padding="10,6" Margin="0,0,4,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="⚔" FontSize="18" Foreground="{StaticResource Accent}" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding BoardDamageText}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Text}" Margin="8,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="do tabuleiro" FontSize="13" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#30000000" CornerRadius="10" Padding="10,6" Margin="4,0,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="✦" FontSize="18" Foreground="{StaticResource Good}" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding HandDamageText}" FontSize="24" FontWeight="Bold" Foreground="{StaticResource Text}" Margin="8,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="da mão" FontSize="13" Foreground="{StaticResource Muted}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                            <TextBlock Text="{Binding DamageDetail}" FontSize="13" Foreground="{StaticResource Warn}" Margin="0,8,0,0" TextWrapping="Wrap"
+                                       Visibility="{Binding DamageDetail, Converter={StaticResource NullVis}}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border CornerRadius="12" Padding="12,8" Margin="0,0,0,8" BorderThickness="1"
+                            Visibility="{Binding ShowThreat, Converter={StaticResource BoolVis}}">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="#14FFFFFF" />
+                                <Setter Property="BorderBrush" Value="#1FFFFFFF" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding InDanger}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource BadSoft}" />
+                                        <Setter Property="BorderBrush" Value="{StaticResource Bad}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <DockPanel>
+                            <TextBlock Text="♥" FontSize="15" Foreground="{StaticResource Bad}" Margin="0,0,8,0" VerticalAlignment="Top" />
+                            <TextBlock Text="{Binding ThreatText}" FontSize="14" Foreground="{StaticResource Text}" TextWrapping="Wrap" />
+                        </DockPanel>
+                    </Border>
+
+                    <!-- Suggestions: large and easy to read mid-game -->
+                    <ItemsControl ItemsSource="{Binding Suggestions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{Binding Soft}" CornerRadius="12" Padding="12,10" Margin="0,4">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="40" />
+                                            <ColumnDefinition />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="30" Height="30" CornerRadius="9" Background="#26000000" BorderBrush="{Binding Accent}" BorderThickness="1.2" VerticalAlignment="Top">
+                                            <TextBlock Text="{Binding Icon}" Foreground="{Binding Accent}" FontSize="16" FontWeight="Bold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Text}" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Detail}" FontSize="14" Foreground="#C3CADB" TextWrapping="Wrap" LineHeight="20"
+                                                       Visibility="{Binding Detail, Converter={StaticResource NullVis}}" Margin="0,4,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ============ My deck (right) ============ -->
+        <Border x:Name="DeckPanel" Style="{StaticResource Panel}" Width="266" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,66,14,0" MaxHeight="800"
+                Visibility="{Binding ShowMyDeck, Converter={StaticResource BoolVis}}">
+            <Border.LayoutTransform>
+                <ScaleTransform x:Name="DeckPanelScale" ScaleX="1" ScaleY="1" />
+            </Border.LayoutTransform>
+            <Border.RenderTransform>
+                <TranslateTransform x:Name="DeckPanelMove" />
+            </Border.RenderTransform>
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Border Width="4" CornerRadius="2" Background="{Binding DeckClass, Converter={StaticResource ClassColor}}" Margin="0,2,10,2" />
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="{Binding DeckTitle}" Style="{StaticResource PanelTitle}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <Border Style="{StaticResource Pill}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding DeckCount}" Style="{StaticResource PillNumber}" />
+                                    <TextBlock Text="no deck" Style="{StaticResource PillLabel}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Pill}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding HandCount}" Style="{StaticResource PillNumber}" />
+                                    <TextBlock Text="na mão" Style="{StaticResource PillLabel}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Hidden">
+                    <ItemsControl ItemsSource="{Binding MyCards}" ItemTemplate="{StaticResource CardRowTemplate}" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+
+    <!-- Markers that sit under each card of the opponent's hand (placed in code, in window units). -->
+    <Canvas x:Name="HandCanvas" IsHitTestVisible="False" />
+
+    <!-- "Adjust positions" mode: a dim layer, a grab handle over the hand badges and the instructions bar. -->
+    <Grid x:Name="EditLayer" Visibility="Collapsed">
+        <Border x:Name="MarkerHandle" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#229B7BFF" BorderBrush="#9B7BFF"
+                BorderThickness="2" CornerRadius="10" Cursor="SizeAll" ToolTip="Arraste para mover os selos da mão do oponente" />
+        <Border HorizontalAlignment="Center" VerticalAlignment="Center" Background="#F2161922" BorderBrush="{StaticResource Accent}" BorderThickness="1.5"
+                CornerRadius="14" Padding="20,14">
+            <StackPanel>
+                <TextBlock Text="Modo de ajuste" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource Text}" HorizontalAlignment="Center" />
+                <TextBlock Text="Arraste os painéis e os selos da mão do oponente para onde quiser. Fica salvo." FontSize="13"
+                           Foreground="{StaticResource Muted}" Margin="0,6,0,12" HorizontalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="ResetBtn" Content="Voltar ao padrão" Padding="14,6" Margin="0,0,8,0" Click="Reset_Click" />
+                    <Button x:Name="DoneBtn" Content="Concluir (Ctrl+Shift+E)" Padding="14,6" Click="Done_Click" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+    </Grid>
+</Window>
