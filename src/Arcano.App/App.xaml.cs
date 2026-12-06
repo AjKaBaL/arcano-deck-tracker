@@ -25,8 +25,8 @@ public partial class App
     protected override async void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        // Our violet accent instead of the Windows accent colour.
-        Wpf.Ui.Appearance.ApplicationAccentColorManager.Apply(Color.FromRgb(0x9B, 0x7B, 0xFF), Wpf.Ui.Appearance.ApplicationTheme.Dark);
+        // Our brass accent instead of the Windows accent colour.
+        Wpf.Ui.Appearance.ApplicationAccentColorManager.Apply(Color.FromRgb(0xE0, 0xA4, 0x58), Wpf.Ui.Appearance.ApplicationTheme.Dark);
         var args = e.Args;
         var shotDir = ArgValue(args, "--screenshots");
 

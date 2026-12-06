@@ -22,15 +22,15 @@
                         <ColumnDefinition />
                     </Grid.ColumnDefinitions>
                     <StackPanel>
-                        <TextBlock Text="DADOS DE CARTAS" Style="{StaticResource Overline}" />
+                        <TextBlock Text="Dados de cartas" Style="{StaticResource Overline}" />
                         <TextBlock x:Name="CardsInfo" Style="{StaticResource Body}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0" />
                     </StackPanel>
                     <StackPanel Grid.Column="1">
-                        <TextBlock Text="ÚLTIMA VERIFICAÇÃO" Style="{StaticResource Overline}" />
+                        <TextBlock Text="Última verificação" Style="{StaticResource Overline}" />
                         <TextBlock x:Name="LastCheck" Style="{StaticResource Body}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0" />
                     </StackPanel>
                     <StackPanel Grid.Column="2">
-                        <TextBlock Text="TRACKER ORIGINAL" Style="{StaticResource Overline}" />
+                        <TextBlock Text="Tracker original" Style="{StaticResource Overline}" />
                         <TextBlock x:Name="Upstream" Style="{StaticResource Body}" FontSize="14" FontWeight="SemiBold" Margin="0,4,0,0" />
                     </StackPanel>
                 </Grid>

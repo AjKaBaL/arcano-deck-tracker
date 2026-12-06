@@ -88,7 +88,8 @@ public partial class OverlayWindow : Window
         var stack = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center };
         stack.Children.Add(new TextBlock
         {
-            Text = m.Top, FontSize = 14, FontWeight = FontWeights.Bold, Foreground = m.Accent,
+            Text = m.Top, FontSize = 13, FontWeight = FontWeights.Medium, Foreground = m.Accent,
+            FontFamily = (FontFamily)Application.Current.Resources["Mono"],
             HorizontalAlignment = HorizontalAlignment.Center,
         });
         if (m.Bottom.Length > 0)
@@ -99,10 +100,10 @@ public partial class OverlayWindow : Window
             });
         var capsule = new Border
         {
-            Background = new LinearGradientBrush(Color.FromArgb(0xF2, 0x23, 0x27, 0x38), Color.FromArgb(0xF2, 0x10, 0x12, 0x1B), 90),
-            BorderBrush = new LinearGradientBrush(Color.FromArgb(0xFF, accent.R, accent.G, accent.B), Color.FromArgb(0x66, accent.R, accent.G, accent.B), 90),
-            BorderThickness = new Thickness(1.4), CornerRadius = new CornerRadius(9),
-            Padding = new Thickness(8, 2, 8, 3), MinWidth = 40, Child = stack,
+            Background = new SolidColorBrush(Color.FromArgb(0xF5, 0x19, 0x19, 0x1B)),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(0x55, accent.R, accent.G, accent.B)),
+            BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(8),
+            Padding = new Thickness(8, 2, 8, 4), MinWidth = 40, Child = stack,
         };
         // Notch: a small triangle in the accent colour on top of the capsule.
         var notch = new System.Windows.Shapes.Polygon

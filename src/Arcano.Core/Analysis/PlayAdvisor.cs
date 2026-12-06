@@ -3,7 +3,7 @@ using Arcano.Core.Game;
 
 namespace Arcano.Core.Analysis;
 
-public enum SuggestionKind { Lethal, Danger, Trade, Play, HeroPower, Mulligan, Info }
+public enum SuggestionKind { Lethal, Danger, Trade, Play, HeroPower, Mulligan, Locked, Info }
 
 public sealed record Suggestion(SuggestionKind Kind, string Title, string Detail);
 
@@ -122,12 +122,12 @@ public static class PlayAdvisor
             var chosen = playable.Where((e, i) => (bestMask & (1 << i)) != 0)
                                  .OrderBy(e => lockKind[e.Id] == LockKind.AfterAnotherCard ? 1 : 0).ThenBy(e => e.Cost).ToList();
             // Copies of the same card are shown once with a count ("2× Static Shock").
-            var names = chosen.Select(e => N(e, db) + (lockKind[e.Id] == LockKind.AfterAnotherCard ? " 🔓" : "") + Target(e, db, enemies))
+            var names = chosen.Select(e => N(e, db) + (lockKind[e.Id] == LockKind.AfterAnotherCard ? " (depois)" : "") + Target(e, db, enemies))
                               .GroupBy(x => x).Select(gr => gr.Count() > 1 ? $"{gr.Count()}× {gr.Key}" : gr.Key).ToList();
             bool usesLocked = chosen.Any(e => lockKind[e.Id] == LockKind.AfterAnotherCard);
             bool onlyLocked = chosen.All(e => lockKind[e.Id] == LockKind.AfterAnotherCard);
             var coinNote = bestCost > mana || (usesLocked && onlyLocked) ? " (use A Moeda primeiro)" : "";
-            var lockNote = usesLocked ? " Jogue nessa ordem: a carta travada (🔓) só libera depois de outra carta." : "";
+            var lockNote = usesLocked ? " Jogue nessa ordem: a carta travada só libera depois de outra carta." : "";
             list.Add(new(SuggestionKind.Play, "Jogue: " + string.Join(" → ", names),
                 $"Usa {bestCost} de {mana} de mana{coinNote}. " + Why(chosen, db, enemies) + lockNote));
         }
@@ -136,7 +136,7 @@ public static class PlayAdvisor
         foreach (var h in hand.Where(h => lockKind[h.Id] != LockKind.None))
         {
             if (bestMask != 0 && playable.Where((e, i) => (bestMask & (1 << i)) != 0).Contains(h)) continue;
-            list.Add(new(SuggestionKind.Info, $"🔒 {N(h, db)} está travada", "Ela " + CardLocks.Hint(g, h, db) + "."));
+            list.Add(new(SuggestionKind.Locked, $"{N(h, db)} está travada", "Ela " + CardLocks.Hint(g, h, db) + "."));
         }
 
         // ---- Hero power with leftover mana ----
@@ -145,7 +145,7 @@ public static class PlayAdvisor
             list.Add(new(SuggestionKind.HeroPower, $"Use o Poder Heroico ({N(hp, db)})", $"Sobra {mana - Math.Min(mana, bestCost)} de mana depois das jogadas."));
 
         if (list.Count == 0)
-            list.Add(new(SuggestionKind.Info, "Nada vantajoso agora", "Sem trocas boas ou cartas jogáveis — considere passar o turno."));
+            list.Add(new(SuggestionKind.Info, "Nada vantajoso agora", "Sem trocas boas nem cartas jogáveis: vale passar o turno."));
         return list;
     }
 

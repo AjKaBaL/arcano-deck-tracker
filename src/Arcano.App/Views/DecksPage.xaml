@@ -89,7 +89,7 @@
                                 <ColumnDefinition Width="200" />
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="CURVA DE MANA" Style="{StaticResource Overline}" />
+                                <TextBlock Text="Curva de mana" Style="{StaticResource Overline}" />
                                 <ItemsControl x:Name="Curve" Height="90" Margin="0,8,0,0">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate>
@@ -106,7 +106,7 @@
                                 </ItemsControl>
                             </StackPanel>
                             <StackPanel Grid.Column="1" Margin="16,0,0,0">
-                                <TextBlock Text="RESULTADOS" Style="{StaticResource Overline}" />
+                                <TextBlock Text="Resultados" Style="{StaticResource Overline}" />
                                 <TextBlock x:Name="DeckWin" Style="{StaticResource BigNumber}" Margin="0,8,0,0" />
                                 <TextBlock x:Name="DeckWinDetail" Style="{StaticResource Hint}" />
                                 <TextBlock x:Name="DeckTypes" Style="{StaticResource Hint}" Margin="0,8,0,0" />
@@ -140,7 +140,7 @@
                                         <!-- Opponents faced -->
                                         <Border Background="{StaticResource Surface2}" CornerRadius="12" Padding="16,14">
                                             <StackPanel>
-                                                <TextBlock Text="CONFRONTOS" Style="{StaticResource Overline}" />
+                                                <TextBlock Text="Confrontos" Style="{StaticResource Overline}" />
                                                 <StackPanel Margin="0,10,0,0">
                                                     <local:PieChart x:Name="OppPie" Width="160" Height="160" HorizontalAlignment="Center" />
                                                     <ItemsControl x:Name="Legend" Margin="0,12,0,0">
@@ -163,7 +163,7 @@
                                         <!-- Win rate ring -->
                                         <Border Grid.Column="2" Background="{StaticResource Surface2}" CornerRadius="12" Padding="16,14">
                                             <StackPanel>
-                                                <TextBlock Text="RESULTADO" Style="{StaticResource Overline}" />
+                                                <TextBlock Text="Resultado" Style="{StaticResource Overline}" />
                                                 <Grid Width="150" Height="150" Margin="0,12,0,8">
                                                     <local:PieChart x:Name="WinRing" InnerRatio="0.78" />
                                                     <StackPanel VerticalAlignment="Center">
@@ -190,7 +190,7 @@
                                         <StackPanel>
                                             <DockPanel>
                                                 <TextBlock DockPanel.Dock="Right" Text="linha do meio = 50%" Style="{StaticResource Hint}" />
-                                                <TextBlock Text="VITÓRIAS CONTRA CADA CLASSE" Style="{StaticResource Overline}" />
+                                                <TextBlock Text="Vitórias contra cada classe" Style="{StaticResource Overline}" />
                                             </DockPanel>
                                             <ItemsControl x:Name="ClassBars" Margin="0,12,0,0">
                                                 <ItemsControl.ItemTemplate>
@@ -227,7 +227,7 @@
                                         <StackPanel>
                                             <DockPanel>
                                                 <TextBlock DockPanel.Dock="Right" x:Name="CopyDeckMsg" Style="{StaticResource Hint}" Foreground="{StaticResource Good}" />
-                                                <TextBlock Text="ÚLTIMAS 10 PARTIDAS" Style="{StaticResource Overline}" />
+                                                <TextBlock Text="Últimas 10 partidas" Style="{StaticResource Overline}" />
                                             </DockPanel>
                                             <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
                                                        Text="Gostou do deck do oponente? Copie as cartas que ele mostrou e cole no Hearthstone (Coleção → Novo deck); o jogo pede para completar o resto." />

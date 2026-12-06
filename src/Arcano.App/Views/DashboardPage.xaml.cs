@@ -87,7 +87,7 @@ public partial class DashboardPage : IRefreshable
         DamageOf.Text = $"/ {vm.HealthText}";
         DamageMissing.Text = vm.Lethal ? "" : vm.MissingText;
         LethalBadge.Visibility = vm.Lethal ? Visibility.Visible : Visibility.Collapsed;
-        DamageBox.BorderBrush = vm.Lethal ? (Brush)FindResource("Gold") : new SolidColorBrush(Color.FromArgb(0x44, 0x9B, 0x7B, 0xFF));
+        DamageBox.BorderBrush = vm.Lethal ? (Brush)FindResource("Gold") : (Brush)FindResource("Line");
         BoardDmg.Text = vm.BoardDamageText;
         HandDmg.Text = vm.HandDamageText;
         DamageDetail.Text = vm.DamageDetail;

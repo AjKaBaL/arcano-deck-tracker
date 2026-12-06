@@ -26,19 +26,19 @@
         <UniformGrid Grid.Row="1" Columns="3" Margin="-6,0,-6,10">
             <Border Style="{StaticResource Card}" Margin="6">
                 <StackPanel>
-                    <TextBlock Text="TAXA DE VITÓRIA" Style="{StaticResource Overline}" />
+                    <TextBlock Text="Taxa de vitória" Style="{StaticResource Overline}" />
                     <TextBlock x:Name="Rate" Style="{StaticResource BigNumber}" Margin="0,6,0,0" />
                 </StackPanel>
             </Border>
             <Border Style="{StaticResource Card}" Margin="6">
                 <StackPanel>
-                    <TextBlock Text="PARTIDAS" Style="{StaticResource Overline}" />
+                    <TextBlock Text="Partidas" Style="{StaticResource Overline}" />
                     <TextBlock x:Name="Total" Style="{StaticResource BigNumber}" Margin="0,6,0,0" />
                 </StackPanel>
             </Border>
             <Border Style="{StaticResource Card}" Margin="6">
                 <StackPanel>
-                    <TextBlock Text="DURAÇÃO MÉDIA" Style="{StaticResource Overline}" />
+                    <TextBlock Text="Duração média" Style="{StaticResource Overline}" />
                     <TextBlock x:Name="Avg" Style="{StaticResource BigNumber}" Margin="0,6,0,0" />
                 </StackPanel>
             </Border>

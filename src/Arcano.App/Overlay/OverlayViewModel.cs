@@ -72,10 +72,10 @@ public sealed class OverlayViewModel
             OppClass = "PALADIN", OppTitle = "Oponente (exemplo)", OppHandCount = "6", OppDeckCount = "18",
             OppPlayed = cards.Take(4).Select(c => CardRow.From(c, 1, 1, dimWhenEmpty: false)).ToList(),
             OppMarkers = [new("T1", "", B("Text"), B("Surface2")), new("T1", "", B("Text"), B("Surface2")), new("T2", "", B("Text"), B("Surface2")),
-                          new("¢", "Moeda", B("Gold"), B("WarnSoft")), new("T3", "", B("Text"), B("Surface2")), new("T4", "", B("Text"), B("Surface2"))],
-            DamageCaption = "DANO TOTAL NESTE TURNO", DamageText = "12", HealthText = "24", MissingText = "faltam 12", DamageRatio = 0.5,
+                          new("Moeda", "", B("Accent"), B("Surface")), new("T3", "", B("Text"), B("Surface2")), new("T4", "", B("Text"), B("Surface2"))],
+            DamageCaption = "Dano total neste turno", DamageText = "12", HealthText = "24", MissingText = "faltam 12", DamageRatio = 0.5,
             BoardDamageText = "8", HandDamageText = "4", ThreatText = "Oponente ameaça 7 de dano no próximo turno · sua vida 22",
-            Suggestions = [new("▶", "Jogue: exemplo de dica", "As dicas aparecem aqui durante a partida.", B("Good"), B("GoodSoft"))],
+            Suggestions = [new("Play24", "Jogue: exemplo de dica", "As dicas aparecem aqui durante a partida", B("Secondary"), B("Line"))],
             TurnText = "Exemplo",
         };
     }
@@ -96,9 +96,9 @@ public sealed class OverlayViewModel
         {
             string turn = h.TurnDrawn is int t && t > 0 ? $"T{t}" : "T1";
             string slot = h.Slot.ToString();
-            if (h.IsCoin) return new HandRow(slot, "¢", "A Moeda", "", B("Gold"), B("WarnSoft"));
+            if (h.IsCoin) return new HandRow(slot, "Moeda", "A Moeda", "", B("Accent"), B("Surface2"));
             if (h.Known != null) return new HandRow(slot, turn, h.Known.Name, "carta conhecida", B("Good"), B("GoodSoft"));
-            if (h.CreatedBy != null) return new HandRow(slot, "✦", "Carta criada", $"por {h.CreatedBy.Name}", B("Accent"), B("AccentSoft"));
+            if (h.CreatedBy != null) return new HandRow(slot, "Criada", "Carta criada", $"por {h.CreatedBy.Name}", B("Secondary"), B("Surface2"));
             if (h.Mulliganed) return new HandRow(slot, turn, "Comprada de novo", "trocada no mulligan", B("Warn"), B("WarnSoft"));
             return new HandRow(slot, turn, h.TurnDrawn is > 1 ? $"Comprada no turno {h.TurnDrawn}" : "Mão inicial", "", B("Muted"), B("Surface2"));
         }).ToList();
@@ -106,10 +106,10 @@ public sealed class OverlayViewModel
         var markers = s.OpponentHand.Select(h =>
         {
             string turn = h.TurnDrawn is int t && t > 0 ? $"T{t}" : "T1";
-            if (h.IsCoin) return new HandMarker("¢", "Moeda", B("Gold"), B("WarnSoft"));
+            if (h.IsCoin) return new HandMarker("Moeda", "", B("Accent"), B("Surface"));
             if (h.Known != null) return new HandMarker(turn, Short(h.Known.Name), B("Good"), B("GoodSoft"));
-            if (h.CreatedBy != null) return new HandMarker("✦" + turn, Short(h.CreatedBy.Name), B("Accent"), B("AccentSoft"));
-            if (h.Mulliganed) return new HandMarker("↻" + turn, "trocada", B("Warn"), B("Surface2"));
+            if (h.CreatedBy != null) return new HandMarker(turn, "criada", B("Secondary"), B("Surface"));
+            if (h.Mulliganed) return new HandMarker(turn, "trocada", B("Secondary"), B("Surface"));
             return new HandMarker(turn, "", B("Text"), B("Surface2"));
         }).ToList();
         if (set.HandMarkerReverse) markers.Reverse();
@@ -123,7 +123,7 @@ public sealed class OverlayViewModel
         double ratio = 0;
         if (d != null && set.DamagePrediction)
         {
-            caption = d.ForNextTurn ? "DANO TOTAL NO PRÓXIMO TURNO" : "DANO TOTAL NESTE TURNO";
+            caption = d.ForNextTurn ? "Dano total no próximo turno" : "Dano total neste turno";
             dmgText = d.Potential > d.Guaranteed ? $"{d.Guaranteed}–{d.Potential}" : d.Guaranteed.ToString();
             boardText = d.BoardDamage.ToString();
             handText = Math.Max(0, d.Guaranteed - d.BoardDamage).ToString();
@@ -143,13 +143,14 @@ public sealed class OverlayViewModel
 
         var sugg = s.Suggestions.Take(5).Select(x => x.Kind switch
         {
-            SuggestionKind.Lethal => new SuggestionRow("☠", x.Title, set.ShowLethalSteps ? x.Detail : "", B("Gold"), B("WarnSoft")),
-            SuggestionKind.Danger => new SuggestionRow("⚠", x.Title, x.Detail, B("Bad"), B("BadSoft")),
-            SuggestionKind.Trade => new SuggestionRow("⚔", x.Title, x.Detail, B("Accent"), B("AccentSoft")),
-            SuggestionKind.Play => new SuggestionRow("▶", x.Title, x.Detail, B("Good"), B("GoodSoft")),
-            SuggestionKind.HeroPower => new SuggestionRow("✦", x.Title, x.Detail, B("Mana"), B("AccentSoft")),
-            SuggestionKind.Mulligan => new SuggestionRow("↻", x.Title, x.Detail, B("Accent"), B("AccentSoft")),
-            _ => new SuggestionRow("•", x.Title, x.Detail, B("Muted"), B("Surface2")),
+            SuggestionKind.Lethal => new SuggestionRow("Target24", x.Title, set.ShowLethalSteps ? x.Detail : "", B("Accent"), B("Accent")),
+            SuggestionKind.Danger => new SuggestionRow("Warning24", x.Title, x.Detail, B("Bad"), B("Bad")),
+            SuggestionKind.Trade => new SuggestionRow("ArrowSwap24", x.Title, x.Detail, B("Secondary"), B("Line")),
+            SuggestionKind.Play => new SuggestionRow("Play24", x.Title, x.Detail, B("Secondary"), B("Line")),
+            SuggestionKind.HeroPower => new SuggestionRow("Flash24", x.Title, x.Detail, B("Secondary"), B("Line")),
+            SuggestionKind.Mulligan => new SuggestionRow("ArrowRepeatAll24", x.Title, x.Detail, B("Secondary"), B("Line")),
+            SuggestionKind.Locked => new SuggestionRow("LockClosed24", x.Title, x.Detail, B("Secondary"), B("Line")),
+            _ => new SuggestionRow("Info24", x.Title, x.Detail, B("Muted"), B("Line")),
         }).ToList();
 
         return new OverlayViewModel

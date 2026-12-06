@@ -34,11 +34,11 @@ public partial class NewsPage : IRefreshable
             n.Cards.GroupBy(c => c.Kind).OrderBy(g => g.Key).Select(g => new NewsGroup(
                 g.Key switch
                 {
-                    CardChangeKind.Added => $"CARTAS NOVAS ({g.Count()})",
-                    CardChangeKind.Buffed => $"MELHORADAS ({g.Count()})",
-                    CardChangeKind.Nerfed => $"ENFRAQUECIDAS ({g.Count()})",
-                    CardChangeKind.Removed => $"REMOVIDAS ({g.Count()})",
-                    _ => $"ALTERADAS ({g.Count()})",
+                    CardChangeKind.Added => $"Cartas novas ({g.Count()})",
+                    CardChangeKind.Buffed => $"Melhoradas ({g.Count()})",
+                    CardChangeKind.Nerfed => $"Enfraquecidas ({g.Count()})",
+                    CardChangeKind.Removed => $"Removidas ({g.Count()})",
+                    _ => $"Alteradas ({g.Count()})",
                 },
                 (Brush)res[g.Key switch { CardChangeKind.Added => "Accent", CardChangeKind.Buffed => "Good", CardChangeKind.Nerfed => "Bad", _ => "Warn" }],
                 g.Take(60).ToList())).ToList())).ToList();

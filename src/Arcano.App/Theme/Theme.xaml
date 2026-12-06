@@ -5,18 +5,21 @@
                     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
 
     <!-- Palette -->
-    <Color x:Key="BgColor">#0E1016</Color>
-    <Color x:Key="SurfaceColor">#161922</Color>
-    <Color x:Key="Surface2Color">#1D2130</Color>
-    <Color x:Key="BorderColor">#2A3044</Color>
-    <Color x:Key="TextColor">#ECEEF5</Color>
-    <Color x:Key="MutedColor">#8D96AC</Color>
-    <Color x:Key="AccentColor">#9B7BFF</Color>
-    <Color x:Key="GoldColor">#F5B83D</Color>
-    <Color x:Key="GoodColor">#34D399</Color>
-    <Color x:Key="BadColor">#F87171</Color>
-    <Color x:Key="WarnColor">#FBBF24</Color>
-    <Color x:Key="ManaColor">#3B82F6</Color>
+    <!-- Graphite ramp for every surface; brass (candle-lit tavern) is the one accent; mana blue only for cost gems. -->
+    <Color x:Key="SidebarColor">#0F0F10</Color>
+    <Color x:Key="BgColor">#141415</Color>
+    <Color x:Key="SurfaceColor">#19191B</Color>
+    <Color x:Key="Surface2Color">#232325</Color>
+    <Color x:Key="BorderColor">#16EDEDED</Color>
+    <Color x:Key="TextColor">#EDEDED</Color>
+    <Color x:Key="SecondaryColor">#A1A1A6</Color>
+    <Color x:Key="MutedColor">#85858B</Color>
+    <Color x:Key="AccentColor">#E0A458</Color>
+    <Color x:Key="GoldColor">#E0A458</Color>
+    <Color x:Key="GoodColor">#4CC38A</Color>
+    <Color x:Key="BadColor">#E5484D</Color>
+    <Color x:Key="WarnColor">#E0A458</Color>
+    <Color x:Key="ManaColor">#2F7DE1</Color>
 
     <SolidColorBrush x:Key="Bg" Color="{StaticResource BgColor}" />
     <SolidColorBrush x:Key="Surface" Color="{StaticResource SurfaceColor}" />
@@ -24,22 +27,20 @@
     <SolidColorBrush x:Key="Line" Color="{StaticResource BorderColor}" />
     <SolidColorBrush x:Key="Text" Color="{StaticResource TextColor}" />
     <SolidColorBrush x:Key="Muted" Color="{StaticResource MutedColor}" />
+    <SolidColorBrush x:Key="Secondary" Color="{StaticResource SecondaryColor}" />
+    <SolidColorBrush x:Key="Sidebar" Color="{StaticResource SidebarColor}" />
+    <FontFamily x:Key="Mono">Cascadia Mono, Consolas</FontFamily>
     <SolidColorBrush x:Key="Accent" Color="{StaticResource AccentColor}" />
     <SolidColorBrush x:Key="Gold" Color="{StaticResource GoldColor}" />
     <SolidColorBrush x:Key="Good" Color="{StaticResource GoodColor}" />
     <SolidColorBrush x:Key="Bad" Color="{StaticResource BadColor}" />
     <SolidColorBrush x:Key="Warn" Color="{StaticResource WarnColor}" />
     <SolidColorBrush x:Key="Mana" Color="{StaticResource ManaColor}" />
-    <SolidColorBrush x:Key="AccentSoft" Color="#269B7BFF" />
-    <SolidColorBrush x:Key="GoodSoft" Color="#2234D399" />
-    <SolidColorBrush x:Key="BadSoft" Color="#22F87171" />
-    <SolidColorBrush x:Key="WarnSoft" Color="#22FBBF24" />
-
-    <LinearGradientBrush x:Key="HeroGradient" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#2B1F55" Offset="0" />
-        <GradientStop Color="#161922" Offset="0.6" />
-        <GradientStop Color="#1B2A3A" Offset="1" />
-    </LinearGradientBrush>
+    <SolidColorBrush x:Key="AccentSoft" Color="#1FE0A458" />
+    <SolidColorBrush x:Key="GoodSoft" Color="#1A4CC38A" />
+    <SolidColorBrush x:Key="BadSoft" Color="#1FE5484D" />
+    <SolidColorBrush x:Key="WarnSoft" Color="#1AE0A458" />
+    <SolidColorBrush x:Key="HeroGradient" Color="{StaticResource SurfaceColor}" />
 
     <local:BoolToVisibility x:Key="BoolVis" />
     <local:BoolToVisibility x:Key="InvBoolVis" Invert="True" />
@@ -51,13 +52,13 @@
 
     <!-- Text styles -->
     <Style x:Key="H1" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="26" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="{StaticResource Text}" />
     </Style>
     <Style x:Key="H2" TargetType="TextBlock">
         <Setter Property="FontSize" Value="16" />
-        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="{StaticResource Text}" />
     </Style>
     <Style x:Key="Body" TargetType="TextBlock">
@@ -69,17 +70,18 @@
         <Setter Property="FontSize" Value="12" />
         <Setter Property="Foreground" Value="{StaticResource Muted}" />
         <Setter Property="TextWrapping" Value="Wrap" />
-        <Setter Property="LineHeight" Value="17" />
+        <Setter Property="LineHeight" Value="16" />
     </Style>
     <Style x:Key="Overline" TargetType="TextBlock">
-        <Setter Property="FontSize" Value="11" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="Foreground" Value="{StaticResource Muted}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{StaticResource Secondary}" />
     </Style>
     <Style x:Key="BigNumber" TargetType="TextBlock">
         <Setter Property="FontSize" Value="28" />
-        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontWeight" Value="Medium" />
         <Setter Property="Foreground" Value="{StaticResource Text}" />
+        <Setter Property="Typography.NumeralAlignment" Value="Tabular" />
     </Style>
 
     <!-- Surfaces -->
@@ -88,12 +90,12 @@
         <Setter Property="BorderBrush" Value="{StaticResource Line}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="12" />
-        <Setter Property="Padding" Value="18" />
+        <Setter Property="Padding" Value="20" />
     </Style>
     <Style x:Key="Chip" TargetType="Border">
         <Setter Property="Background" Value="{StaticResource Surface2}" />
-        <Setter Property="CornerRadius" Value="999" />
-        <Setter Property="Padding" Value="10,3" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="8,2" />
     </Style>
 
     <!-- Sidebar navigation buttons -->
@@ -104,7 +106,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="bg" CornerRadius="8" Padding="12,10" Background="Transparent">
+                    <Border x:Name="bg" CornerRadius="8" Padding="12,8" Background="Transparent">
                         <Grid>
                             <Border x:Name="bar" Width="3" CornerRadius="2" HorizontalAlignment="Left" Margin="-12,2,0,2" Background="{StaticResource Accent}" Visibility="Collapsed" />
                             <ContentPresenter />
@@ -116,7 +118,7 @@
                             <Setter Property="Foreground" Value="{StaticResource Text}" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="bg" Property="Background" Value="{StaticResource AccentSoft}" />
+                            <Setter TargetName="bg" Property="Background" Value="{StaticResource Surface2}" />
                             <Setter TargetName="bar" Property="Visibility" Value="Visible" />
                             <Setter Property="Foreground" Value="{StaticResource Text}" />
                         </Trigger>
@@ -134,16 +136,16 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="bg" CornerRadius="999" Padding="16,6" Background="#10FFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1">
-                        <ContentPresenter TextElement.FontSize="13" TextElement.FontWeight="SemiBold" />
+                    <Border x:Name="bg" CornerRadius="8" Padding="16,6" Background="Transparent" BorderBrush="{StaticResource Line}" BorderThickness="1">
+                        <ContentPresenter TextElement.FontSize="13" TextElement.FontWeight="Medium" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Foreground" Value="{StaticResource Text}" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="bg" Property="Background" Value="{StaticResource AccentSoft}" />
-                            <Setter TargetName="bg" Property="BorderBrush" Value="{StaticResource Accent}" />
+                            <Setter TargetName="bg" Property="Background" Value="{StaticResource Surface2}" />
+                            <Setter TargetName="bg" Property="BorderBrush" Value="#33EDEDED" />
                             <Setter Property="Foreground" Value="{StaticResource Text}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -166,7 +168,7 @@
                             <Setter TargetName="bg" Property="Background" Value="#10FFFFFF" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="bg" Property="Background" Value="{StaticResource AccentSoft}" />
+                            <Setter TargetName="bg" Property="Background" Value="{StaticResource Surface2}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -205,21 +207,24 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <Border Background="{StaticResource Mana}" Width="22" Height="22" CornerRadius="11" Margin="5,0,0,0">
-                        <TextBlock Text="{Binding Cost}" Foreground="White" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
-                    <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" Margin="6,0" FontSize="13" FontWeight="SemiBold"
+                    <!-- Signature: the mana crystal, a flat hexagon like the game's cost gem -->
+                    <Grid Width="22" Height="24" Margin="6,0,0,0">
+                        <Polygon Points="11,1 21,6.5 21,17.5 11,23 1,17.5 1,6.5" Fill="{StaticResource Mana}" Stroke="#7FB2F0" StrokeThickness="1" />
+                        <TextBlock Text="{Binding Cost}" Foreground="White" FontWeight="SemiBold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   Typography.NumeralAlignment="Tabular" />
+                    </Grid>
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" Margin="8,0" FontSize="13" FontWeight="Medium"
                                Foreground="{StaticResource Text}" TextTrimming="CharacterEllipsis">
                         <TextBlock.Effect>
                             <DropShadowEffect BlurRadius="4" ShadowDepth="1" Opacity="0.9" />
                         </TextBlock.Effect>
                     </TextBlock>
-                    <Border Grid.Column="2" Background="#CC0E1016" CornerRadius="5" Height="20" Padding="5,0" Margin="0,0,4,0"
+                    <Border Grid.Column="2" Background="#E6141415" CornerRadius="6" Height="20" Padding="6,0" Margin="0,0,4,0"
                             Visibility="{Binding ShowChance, Converter={StaticResource BoolVis}}">
                         <TextBlock Text="{Binding Chance}" VerticalAlignment="Center" FontSize="11" Foreground="#B9C2D6" />
                     </Border>
-                    <Border Grid.Column="3" Background="#CC0E1016" CornerRadius="5" MinWidth="24" Height="22" Margin="0,0,5,0" Padding="5,0">
-                        <TextBlock Text="{Binding CountText}" Foreground="{Binding Rarity, Converter={StaticResource RarityBrush}}" FontWeight="Bold" FontSize="12"
+                    <Border Grid.Column="3" Background="#E6141415" CornerRadius="6" MinWidth="24" Height="20" Margin="0,0,6,0" Padding="6,0">
+                        <TextBlock Text="{Binding CountText}" Foreground="{Binding Rarity, Converter={StaticResource RarityBrush}}" FontWeight="Medium" FontSize="12"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                 </Grid>
@@ -232,17 +237,17 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="views:SettingRow">
-                    <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Padding="16,12">
+                    <Border Background="{StaticResource Surface}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="16,12">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="36" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <ui:SymbolIcon Symbol="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}" FontSize="20"
-                                           Foreground="{StaticResource Accent}" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                            <ui:SymbolIcon Symbol="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}" FontSize="18"
+                                           Foreground="{StaticResource Secondary}" VerticalAlignment="Center" HorizontalAlignment="Left" />
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
-                                <TextBlock Text="{TemplateBinding Title}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Text}" />
+                                <TextBlock Text="{TemplateBinding Title}" FontSize="14" FontWeight="Medium" Foreground="{StaticResource Text}" />
                                 <TextBlock Text="{TemplateBinding Description}" Style="{StaticResource Hint}" Margin="0,3,0,0" />
                             </StackPanel>
                             <ContentPresenter Grid.Column="2" VerticalAlignment="Center" />

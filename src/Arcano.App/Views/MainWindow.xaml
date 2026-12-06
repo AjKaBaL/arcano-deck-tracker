@@ -13,21 +13,14 @@
         </Grid.ColumnDefinitions>
 
         <!-- Sidebar -->
-        <Border Background="#0B0D12" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
-            <DockPanel Margin="14,14,14,16">
-                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,8,0,26">
-                    <Border Width="36" Height="36" CornerRadius="10">
-                        <Border.Background>
-                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#9B7BFF" Offset="0" />
-                                <GradientStop Color="#4FC9EE" Offset="1" />
-                            </LinearGradientBrush>
-                        </Border.Background>
-                        <TextBlock Text="✦" FontSize="20" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                    </Border>
-                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="Arcano" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Text}" />
-                        <TextBlock Text="Deck Tracker" FontSize="11" Foreground="{StaticResource Muted}" />
+        <Border Background="{StaticResource Sidebar}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+            <DockPanel Margin="16,16,16,16">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,8,0,24">
+                    <Polygon Points="11,1 21,6.5 21,17.5 11,23 1,17.5 1,6.5" Fill="{StaticResource Mana}" Stroke="#7FB2F0" StrokeThickness="1"
+                             VerticalAlignment="Center" />
+                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Arcano" FontSize="17" FontWeight="Medium" Foreground="{StaticResource Text}" />
+                        <TextBlock Text="Deck tracker" FontSize="12" Foreground="{StaticResource Muted}" />
                     </StackPanel>
                 </StackPanel>
 
