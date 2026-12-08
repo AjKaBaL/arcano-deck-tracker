@@ -298,6 +298,8 @@
                         </StackPanel>
                     </StackPanel>
                 </Grid>
+                <TextBlock DockPanel.Dock="Top" Text="{Binding DeckAddedNote}" FontSize="12" Foreground="{StaticResource Accent}" Margin="2,0,0,8"
+                           TextWrapping="Wrap" Visibility="{Binding DeckAddedNote, Converter={StaticResource NullVis}}" />
                 <ScrollViewer VerticalScrollBarVisibility="Hidden">
                     <ItemsControl ItemsSource="{Binding MyCards}" ItemTemplate="{StaticResource CardRowTemplate}" />
                 </ScrollViewer>

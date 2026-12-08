@@ -27,6 +27,8 @@ public sealed record MatchSnapshot
     public int MaxMana { get; init; }
     public string DeckName { get; init; } = "";
     public int DeckSize { get; init; }
+    /// <summary>Cards added to your deck this game that you can't see.</summary>
+    public int UnknownAddedToDeck { get; init; }
     public int MyHandCount { get; init; }
     public List<TrackedCard> MyDeck { get; init; } = [];
     public int OpponentDeckSize { get; init; }
@@ -254,6 +256,7 @@ public sealed class Tracker : IDisposable
             MaxMana = me.MaxMana,
             DeckName = ActiveDeck?.Name ?? "",
             DeckSize = size,
+            UnknownAddedToDeck = DeckTracking.UnknownAddedToDeck(g),
             MyHandCount = me.Hand.Count,
             MyDeck = deck,
             OpponentDeckSize = opp.Deck.Count,

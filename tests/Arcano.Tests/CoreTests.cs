@@ -283,3 +283,49 @@ public class PredictionTests(ITestOutputHelper output)
         Assert.Null(DeckPredictor.Predict(g, db, []));
     }
 }
+
+public class DeckDrawTests
+{
+    [Fact]
+    public void ChanceRisesAsCardsAreDrawn_AndAddedCardsShow()
+    {
+        var db = TestData.Cards;
+        var deck = Deck.FromCode("AAECAaoIBNGbB9DbB9/lB52CCA3QnQfwqgf8rQe8sQfDwAfTwAf3wAfH2wfK2wfN2wfa3wfg9ge3/gcAAA==", "Mug", db);
+        var g = new GameState { LocalPlayerId = 1 };
+        g.Entities[1] = new Entity(1); g.GameEntity.Tags["TURN"] = "3";
+        g.PlayerEntityByPlayerId[1] = 2;
+        int id = 10;
+        var list = deck.Resolve(db).SelectMany(x => Enumerable.Repeat(x.Card, x.Count)).ToList();
+        var entities = new List<Entity>();
+        foreach (var c in list)
+        {
+            var e = new Entity(id++);
+            e.Tags["CONTROLLER"] = "1"; e.SetTag("ZONE", "DECK", 1);
+            g.Entities[e.Id] = e; entities.Add(e);
+        }
+        var single = list.First(c => list.Count(x => x.Id == c.Id) == 1);
+
+        double Chance() => DeckTracking.MyDeck(g, deck, db).Cards.First(t => t.Card.Id == single.Id).DrawChance;
+        double before = Chance();                       // 1/30
+        // Draw three other cards.
+        foreach (var e in entities.Where((e, i) => list[i].Id != single.Id).Take(3))
+        {
+            e.CardId = list[entities.IndexOf(e)].Id; e.SetTag("ZONE", "HAND", 3);
+        }
+        double after = Chance();                        // 1/27
+        Assert.Equal(1.0 / 30, before, 3);
+        Assert.Equal(1.0 / 27, after, 3);
+
+        // One known card and one hidden card shuffled into the deck.
+        var known = new Entity(id++) { CardId = single.Id };
+        known.Tags["CONTROLLER"] = "1"; known.Tags["CREATOR"] = "5"; known.SetTag("ZONE", "DECK", 3);
+        var hidden = new Entity(id++);
+        hidden.Tags["CONTROLLER"] = "1"; hidden.Tags["CREATOR"] = "5"; hidden.SetTag("ZONE", "DECK", 3);
+        g.Entities[known.Id] = known; g.Entities[hidden.Id] = hidden;
+
+        var (cards, size) = DeckTracking.MyDeck(g, deck, db);
+        Assert.Equal(29, size);
+        Assert.Contains(cards, t => t.Created && t.Card.Id == single.Id);
+        Assert.Equal(1, DeckTracking.UnknownAddedToDeck(g));
+    }
+}

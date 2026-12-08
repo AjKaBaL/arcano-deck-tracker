@@ -58,6 +58,10 @@ public static class DeckTracking
         return (result.OrderBy(t => t.Card.Cost).ThenBy(t => t.Card.Name).ToList(), deckSize);
     }
 
+    /// <summary>Cards put into your deck during the game whose identity the game hasn't shown you.</summary>
+    public static int UnknownAddedToDeck(GameState g) =>
+        g.Me.Deck.Count(e => e.IsCreated && string.IsNullOrEmpty(e.KnownCardId));
+
     public static List<OpponentHandCard> OpponentHand(GameState g, CardDatabase db)
     {
         var list = new List<OpponentHandCard>();

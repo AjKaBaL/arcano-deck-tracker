@@ -189,6 +189,9 @@
                 </ToolTip>
             </Border.ToolTip>
             <Grid>
+                <Border Width="3" HorizontalAlignment="Left" Background="{StaticResource Accent}" Panel.ZIndex="2"
+                        Visibility="{Binding Added, Converter={StaticResource BoolVis}}"
+                        ToolTip="Adicionada ao deck durante a partida" />
                 <Image Source="{Binding CardId, Converter={StaticResource Tile}}" Stretch="UniformToFill" HorizontalAlignment="Right" Width="150"
                        RenderOptions.BitmapScalingMode="HighQuality" />
                 <Border HorizontalAlignment="Right" Width="150">

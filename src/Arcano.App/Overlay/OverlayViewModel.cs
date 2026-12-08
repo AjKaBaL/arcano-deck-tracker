@@ -23,6 +23,7 @@ public sealed class OverlayViewModel
 
     public string DeckTitle { get; init; } = "";
     public string DeckSubtitle { get; init; } = "";
+    public string DeckAddedNote { get; init; } = "";
     public string DeckClass { get; init; } = "";
     public string DeckCount { get; init; } = "";
     public string HandCount { get; init; } = "";
@@ -89,7 +90,8 @@ public sealed class OverlayViewModel
         Brush B(string k) => (Brush)res[k];
 
         var cards = s.MyDeck.Where(c => !set.HideDrawnCards || c.Remaining > 0 || c.Total == 0)
-            .Select(c => CardRow.From(c.Card, c.Total == 0 ? 1 : c.Remaining, c.Total, c.DrawChance, c.Total > 0, set.ShowDrawChance)).ToList();
+            .Select(c => CardRow.From(c.Card, c.Total == 0 ? 1 : c.Remaining, c.Total, c.DrawChance, c.Total > 0, set.ShowDrawChance) with { Added = c.Created })
+            .ToList();
         var hasDeck = s.DeckName.Length > 0;
 
         var hand = s.OpponentHand.Select(h =>
@@ -163,6 +165,9 @@ public sealed class OverlayViewModel
             ShowAssistant = (set.DamagePrediction && d != null) || sugg.Count > 0 || threat.Length > 0,
             DeckTitle = hasDeck ? s.DeckName : "Cartas compradas",
             DeckSubtitle = $"{s.DeckSize} no deck · {s.MyHandCount} na mão",
+            DeckAddedNote = s.UnknownAddedToDeck > 0
+                ? (s.UnknownAddedToDeck == 1 ? "+1 carta adicionada que você ainda não viu" : $"+{s.UnknownAddedToDeck} cartas adicionadas que você ainda não viu")
+                : "",
             MyCards = cards,
             DeckClass = s.MyClass,
             DeckCount = s.DeckSize.ToString(),

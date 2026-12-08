@@ -132,10 +132,12 @@ public sealed class RarityBrushConverter : IValueConverter
 /// <summary>One row of a card list.</summary>
 public sealed record CardRow(string CardId, string Name, int Cost, string CountText, string Rarity, string Text, string Chance, bool ShowChance, double RowOpacity)
 {
+    /// <summary>Put into the deck during the game (not part of the deck list).</summary>
+    public bool Added { get; init; }
     public static CardRow From(CardInfo c, int count, int total, double chance = -1, bool dimWhenEmpty = true, bool showChance = false)
     {
         var countText = c.Rarity == "LEGENDARY" && total == 1 ? (count > 0 ? "★" : "✓") : count.ToString();
         return new CardRow(c.Id, c.Name, c.Cost, countText, c.Rarity, c.PlainText,
-            chance >= 0 ? $"{chance * 100:0}%" : "", showChance && chance > 0, dimWhenEmpty && count == 0 ? 0.35 : 1);
+            chance >= 0 ? $"{chance * 100:0.#}%" : "", showChance && chance > 0, dimWhenEmpty && count == 0 ? 0.35 : 1);
     }
 }
